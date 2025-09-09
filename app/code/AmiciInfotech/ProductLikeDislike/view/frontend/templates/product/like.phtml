@@ -1,0 +1,74 @@
+<?php
+
+$customerSession = $block->getCurrentCustomer();
+$likeId = null;
+$productId = null;
+$totalLikes = 0;
+$totalDislikes = 0;
+$hasReacted = false;
+$isLoggedIn = $customerSession->isLoggedIn();
+
+
+$product = $block->getCurrentProduct();
+$productId = $product->getId();
+$customerId = $customerSession->getCustomer()->getId();
+$collection = $block->getLikeCollection();
+$likes = $collection->addFieldToSelect('*')
+                    ->addFieldToFilter('customer_id', $customerId)
+                    ->addFieldToFilter('product_id', $productId);
+$like = $collection->getFirstItem();
+$likeId = $like->getLikeId();
+$isLiked = $like->getIsLike();
+$hasReacted = $likeId ? true : false;
+$totalLikes = $block->getTotalLikes($productId);
+$totalDislikes = $block->getTotalDislikes($productId);
+
+
+?>
+
+<div class="like-dislike-container">
+    <button id="like-btn" class="like-button" <?= ($isLoggedIn && $hasReacted) ? 'disabled' : '' ?> onclick="sendReaction(1)">
+        👍 Like (<span id="totalLikes"><?= $totalLikes ?></span>)
+    </button>
+    <button id="dislike-btn" class="dislike-button" <?= ($isLoggedIn && $hasReacted) ? 'disabled' : '' ?> onclick="sendReaction(0)">
+        👎 Dislike (<span id="totalDislikes"><?= $totalDislikes ?></span>)
+    </button>
+</div>
+
+<script type="text/javascript">
+    require(["jquery", "mage/url"], function ($, urlBuilder) {
+        var isLoggedIn = <?= $isLoggedIn ? 'true' : 'false' ?>;
+
+        window.sendReaction = function (isLike) {
+            if (!isLoggedIn) {
+                alert("Please log in to like or dislike.");
+                window.location.href = '<?= $block->getUrl("customer/account/login") ?>';
+                return;
+            }
+
+            var actionUrl = urlBuilder.build('likes/like/save');
+            $.ajax({
+                url: actionUrl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    likeId: '<?= $likeId ?>',
+                    productId: '<?= $productId ?>',
+                    isLike: isLike
+                },
+                success: function (response) {
+                    if (response.success) {
+                        $('#totalLikes').text(response.totalLikes);
+                        $('#totalDislikes').text(response.totalDislikes);
+                        $('#like-btn, #dislike-btn').prop('disabled', true);
+                    } else {
+                        console.log('Error: ' + response.message);
+                    }
+                },
+                error: function () {
+                    console.log('An error occurred. Please try again.');
+                }
+            });
+        };
+    });
+</script>

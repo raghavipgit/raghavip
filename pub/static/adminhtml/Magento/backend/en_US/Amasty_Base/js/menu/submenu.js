@@ -1,0 +1,1 @@
+/var/www/html/mage/app/code/Amasty/Base/view/adminhtml/web/js/menu/submenu.js

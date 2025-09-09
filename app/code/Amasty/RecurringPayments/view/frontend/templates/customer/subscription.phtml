@@ -1,0 +1,228 @@
+<?php
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Subscriptions & Recurring Payments for Magento 2 (System)
+ */
+
+use Amasty\RecurringPayments\ViewModel\SubscriptionProfile;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var $block Template */
+/** @var $subscriptionProfile SubscriptionProfile */
+/** @var $escaper Escaper */
+
+$subscriptionProfile = $block->getSubscriptionProfile();
+$subscriptionId = $subscriptionProfile->getSubscriptionId();
+$subscriptionPayment = $subscriptionProfile->getSubscriptionPayment();
+
+?>
+<div class="amrec-profile" id="amrec-profile">
+    <div class="amrec-profile-title">
+        <a href="<?= $escaper->escapeUrl($block->getUrl('amasty_recurring/customer/subscriptions')) ?>"
+           aria-label="<?= $escaper->escapeHtmlAttr(__('Back')) ?>"
+           class="amrec-back">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.27246 16.1979L20.6268 30.5459L22.9575 28.2423L11.7449 16.1979L23.2725 3.75857L21.0047 1.45499L8.02836 15.3423L7.27246 16.1979Z" fill="#6E716E"/>
+                <desc><?= $escaper->escapeHtml(__('Back')) ?></desc>
+            </svg>
+        </a>
+        <h1>Subscription Profile #<?= $escaper->escapeHtml($subscriptionProfile->getOrderIncrementId()) ?></h1>
+    </div>
+    <div class="amrec-profile-actions">
+        <?php if ($subscriptionProfile->isAllowedToPauseSubscription()): ?>
+            <button class="action -pause">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4.86031 0.638581C5.85366 0.21286 6.89431 0 7.98226 0C9.09387 0 10.1345 0.21286 11.1042 0.638581C12.0739 1.04065 12.9254 1.60828 13.6585 2.34146C14.3917 3.051 14.9594 3.90244 15.3614 4.89579C15.7871 5.86548 16 6.89431 16 7.98226C16 9.09387 15.7871 10.1345 15.3614 11.1042C14.9594 12.0739 14.3917 12.9254 13.6585 13.6585C12.9254 14.3917 12.0739 14.9712 11.1042 15.3969C10.1345 15.799 9.09387 16 7.98226 16C6.89431 16 5.85366 15.799 4.86031 15.3969C3.89061 14.9712 3.03917 14.3917 2.30599 13.6585C1.59645 12.9254 1.02882 12.0739 0.603104 11.1042C0.201035 10.1345 0 9.09387 0 7.98226C0 6.89431 0.201035 5.86548 0.603104 4.89579C1.02882 3.90244 1.59645 3.051 2.30599 2.34146C3.03917 1.60828 3.89061 1.04065 4.86031 0.638581Z" fill="#E48E16"/>
+                    <rect x="5" y="4" width="2" height="8" fill="white"/>
+                    <rect x="9" y="4" width="2" height="8" fill="white"/>
+                    <desc><?= $escaper->escapeHtml(__('Pause')) ?></desc>
+                </svg>
+                <span class="action-text"><?= $escaper->escapeHtml(__('Pause')) ?></span>
+            </button>
+        <?php endif; ?>
+        <?php if ($subscriptionProfile->isAllowedToCancelSubscription()): ?>
+            <button class="action -cancel">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7.98226 0C6.89431 0 5.85366 0.21286 4.86031 0.638581C3.89061 1.04065 3.03917 1.60828 2.30599 2.34146C1.59645 3.051 1.02882 3.90244 0.603104 4.89579C0.201035 5.86548 0 6.89431 0 7.98226C0 9.09387 0.201035 10.1345 0.603104 11.1042C1.02882 12.0739 1.59645 12.9254 2.30599 13.6585C3.03917 14.3917 3.89061 14.9712 4.86031 15.3969C5.85366 15.799 6.89431 16 7.98226 16C9.09387 16 10.1345 15.799 11.1042 15.3969C12.0739 14.9712 12.9254 14.3917 13.6585 13.6585C14.3917 12.9254 14.9594 12.0739 15.3614 11.1042C15.7871 10.1345 16 9.09387 16 7.98226C16 6.89431 15.7871 5.86548 15.3614 4.89579C14.9594 3.90244 14.3917 3.051 13.6585 2.34146C12.9254 1.60828 12.0739 1.04065 11.1042 0.638581C10.1345 0.21286 9.09387 0 7.98226 0ZM12.133 10.8204L10.8204 12.133L8.01774 9.33038L5.21508 12.133L3.90244 10.8204L6.7051 8.01774L3.90244 5.21508L5.21508 3.90244L8.01774 6.7051L10.8204 3.90244L12.133 5.21508L9.33038 8.01774L12.133 10.8204Z" fill="#E02B27"/>
+                    <desc><?= $escaper->escapeHtml(__('Cancel')) ?></desc>
+                </svg>
+                <span class="action-text"><?= $escaper->escapeHtml(__('Cancel')) ?></span>
+            </button>
+        <?php endif; ?>
+        <?php if ($subscriptionProfile->isAllowedToUnpauseSubscription()): ?>
+            <button class="action -resume">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="8" r="8" fill="#488426"/>
+                    <polygon points="6,4 12,8 6,12" fill="white"/>
+                    <desc><?= $escaper->escapeHtml(__('Resume Subscription')) ?></desc>
+                </svg>
+                <span class="action-text"><?= $escaper->escapeHtml(__('Resume Subscription')) ?></span>
+            </button>
+        <?php endif; ?>
+    </div>
+    <div class="amrec-profile-info">
+        <div class="row -profile-subcribtion">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Subscription')) ?></div>
+                <div class="row-content">
+                    <span><?= $escaper->escapeHtml($subscriptionProfile->getProductName()) ?></span>
+                    <span>
+                        <b><?= $escaper->escapeHtml(__('Quantity: ')) ?></b>
+                        <?= $escaper->escapeHtml($subscriptionProfile->getProductQty()) ?>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-created">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Created At')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getCteatedAt()) ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-start">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Subscription Start Date')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getStartDate()) ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-order">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Order #')) ?></div>
+                <div class="row-content">
+                    <a href="<?= $escaper->escapeUrl($subscriptionProfile->getOrderUrl()) ?>">
+                        <?= $escaper->escapeHtml($subscriptionProfile->getOrderIncrementId()) ?>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-delivery">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Delivery')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getDelivery()) ?>
+                </div>
+            </div>
+            <?php if ($subscriptionProfile->isAllowedToChangeSubscriptionPlan()): ?>
+                <div class="row-action">
+                    <a class="-edit"
+                       href="<?= $escaper->escapeUrl(
+                           $block->getUrl(
+                               'amasty_recurring/delivery/edit',
+                               ['subscription_id' => $subscriptionId, 'subscription_payment' => $subscriptionPayment]
+                           )
+                       ) ?>"
+                       target="_self">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.2201 1.83567C10.4494 2.59647 10.1452 2.89462 10.3074 2.73012C10.4899 2.56562 10.5812 2.48338 10.5812 2.48338L13.5017 5.4443C13.5017 5.4443 13.4104 5.53683 13.2279 5.72189C13.0454 5.90694 13.3496 5.59851 14.1405 4.7966C14.9315 3.99468 14.8301 3.11052 13.8363 2.1441C12.8425 1.17769 11.9705 1.07488 11.2201 1.83567ZM9.91192 3.10024L2.97578 10.1324V10.1633L1.33301 14.6663L5.89626 13.0934L5.92668 13.1242V13.0934L12.8628 6.092L9.91192 3.10024ZM5.62246 11.7363L3.21915 12.7541L4.34475 10.4409L5.5312 9.23798L6.77849 10.5334L5.62246 11.7363Z" fill="#1979C2"/>
+                            <desc><?= $escaper->escapeHtml(__('Edit')) ?></desc>
+                        </svg>
+                        <?= $escaper->escapeHtml(__('Edit')) ?>
+                    </a>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="row -profile-shipping">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Shipping Address')) ?></div>
+                <div class="row-content">
+                    <?= /* @noEscape */ $subscriptionProfile->getShippingAddress() ?>
+                </div>
+            </div>
+            <?php if ($subscriptionProfile->isAllowedToEditShippingAddress()): ?>
+                <div class="row-action">
+                    <button class="-edit">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11.2201 1.83567C10.4494 2.59647 10.1452 2.89462 10.3074 2.73012C10.4899 2.56562 10.5812 2.48338 10.5812 2.48338L13.5017 5.4443C13.5017 5.4443 13.4104 5.53683 13.2279 5.72189C13.0454 5.90694 13.3496 5.59851 14.1405 4.7966C14.9315 3.99468 14.8301 3.11052 13.8363 2.1441C12.8425 1.17769 11.9705 1.07488 11.2201 1.83567ZM9.91192 3.10024L2.97578 10.1324V10.1633L1.33301 14.6663L5.89626 13.0934L5.92668 13.1242V13.0934L12.8628 6.092L9.91192 3.10024ZM5.62246 11.7363L3.21915 12.7541L4.34475 10.4409L5.5312 9.23798L6.77849 10.5334L5.62246 11.7363Z" fill="#1979C2"/>
+                            <desc><?= $escaper->escapeHtml(__('Edit')) ?></desc>
+                        </svg>
+                        <?= $escaper->escapeHtml(__('Edit')) ?>
+                    </button>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="row -profile-billing">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Billing Address')) ?></div>
+                <div class="row-content">
+                    <?= /* @noEscape */ $subscriptionProfile->getBillingAddress() ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-last">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Last Billing Date')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getLastBillingDate()) ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-amount">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Amount Billed')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getAmountBilled()) ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-next">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Next Billing Date')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getNextBillingDate()) ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-bill">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Amount to Bill')) ?></div>
+                <div class="row-content">
+                    <?= $escaper->escapeHtml($subscriptionProfile->getAmountToBill()) ?>
+                </div>
+            </div>
+        </div>
+        <div class="row -profile-status">
+            <div class="row-data">
+                <div class="row-title"><?= $escaper->escapeHtml(__('Status')) ?></div>
+                <div class="row-content">
+                    <span class="-<?= $escaper->escapeHtmlAttr($subscriptionProfile->getStatusClass()) ?>">
+                        <?= $escaper->escapeHtml($subscriptionProfile->getStatus()) ?>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="amrec-popup-confirmation" data-amrec-js="amrec-confirmation-popup" style="display: none">
+    <div class="amrec-overlay" data-amrec-js="close-confirmation"></div>
+    <span class="focus-trap-start" tabindex="0"></span>
+    <div class="amrec-popup amrec-subscription-popup">
+        <span class="amrec-close" data-amrec-js="close-confirmation" tabindex="0"></span>
+        <h3 class="amrec-header"></h3>
+        <p class="amrec-text"></p>
+        <div class="amrec-wrapper">
+            <button class="amrec-button -cancel" data-amrec-js="close-confirmation"></button>
+            <button class="amrec-button -confirm" data-amrec-js="confirm-subscription"></button>
+        </div>
+    </div>
+    <span class="focus-trap-end" tabindex="0"></span>
+</div>
+<script type="text/x-magento-init">
+    {
+        "#amrec-profile": {
+            "Amasty_RecurringPayments/js/view/customer/subscription": {
+                "subscriptionId": "<?= $escaper->escapeUrl($subscriptionProfile->getSubscriptionId()) ?>",
+                "subscriptionPayment": "<?= $escaper->escapeUrl($subscriptionProfile->getSubscriptionPayment()) ?>",
+                "cancelUrl": "<?= $escaper->escapeUrl($block->getUrl('amasty_recurring/customer/cancelSubscription')) ?>",
+                "pauseUrl": "<?= $escaper->escapeUrl($block->getUrl('amasty_recurring/customer/pauseSubscription')) ?>",
+                "resumeUrl": "<?= $escaper->escapeUrl($block->getUrl('amasty_recurring/customer/resumeSubscription')) ?>",
+                "shippingUrl": "<?= $escaper->escapeUrl($block->getUrl('amasty_recurring/shipping/edit')) ?>"
+            }
+        }
+    }
+</script>

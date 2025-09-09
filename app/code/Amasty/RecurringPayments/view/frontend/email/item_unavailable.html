@@ -1,0 +1,37 @@
+<!--@subject {{trans "Transaction Failed due to Item Unavailability"}} @-->
+
+<!--@vars {
+"var subscription_id":"Subscription ID",
+"var transaction_id":"Transaction ID",
+"var customer_email":"Customer Email",
+"var product_name":"Product Name",
+"var refund_status":"Refund Status",
+"var date":"Date"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<div class="amrec-main-container">
+    <div class="amrec-header-container">
+        <span class="amrec-title-without-image">{{trans "Transaction Failed due to Item Unavailability"}}</span>
+    </div>
+    <br>
+    <div class="amrec-text-container">
+        <p class="amrec-message">
+            {{trans 'The subscription transaction has failed due to the unavailability of the associated product. As a result, the subscription order was not created. Please review the details below and take the necessary actions.'}}
+            <br><br>
+            {{trans 'Transaction Details:'}}
+            <ul>
+                <li>{{trans 'Subscription ID: %subscription_id' subscription_id=$subscription_id}}</li>
+                <li>{{trans 'Transaction ID: %transaction_id' transaction_id=$transaction_id}}</li>
+                <li>{{trans 'Customer Email: %customer_email' customer_email=$customer_email}}</li>
+                <li>{{trans 'Product Name: %product_name' product_name=$product_name}}</li>
+                <li>{{trans 'Date: %date' date=$date}}</li>
+                <li>{{trans 'Refund Status: %refund_status' refund_status=$refund_status}}</li>
+            </ul>
+            {{trans 'The subscription has not been canceled. It remains active, and further action is required to resolve the issue. Please ensure that the product's availability is restored, or contact the customer to arrange an alternative solution. Failure to address this may result in continued transaction failures for this subscription.'}}
+        </p>
+    </div>
+</div>
+
+{{template config_path="design/email/footer_template"}}

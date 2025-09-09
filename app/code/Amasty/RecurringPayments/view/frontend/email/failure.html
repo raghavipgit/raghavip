@@ -1,0 +1,35 @@
+<!--@subject {{trans "Payment System Transaction Failure Alert"}} @-->
+
+<!--@vars {
+"var subscription_id":"Subscription ID",
+"var transaction_id":"Transaction ID",
+"var payment_system":"Payment System",
+"var customer_email":"Customer Email",
+"var date":"Date"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<div class="amrec-main-container">
+    <div class="amrec-header-container">
+        <span class="amrec-title-without-image">{{trans "Payment System Transaction Failure Alert"}}</span>
+    </div>
+    <br>
+    <div class="amrec-text-container">
+        <p class="amrec-message">
+            {{trans 'The subscription transaction has failed on the payment system side. As a result, the subscription associated with this transaction has been paused.'}}
+            <br><br>
+            {{trans 'Details:'}}
+            <ul>
+                <li>{{trans 'Subscription ID: %subscription_id' subscription_id=$subscription_id}}</li>
+                <li>{{trans 'Transaction ID: %transaction_id' transaction_id=$transaction_id}}</li>
+                <li>{{trans 'Payment System: %payment_system' payment_system=$payment_system}}</li>
+                <li>{{trans 'Customer Email: %customer_email' customer_email=$customer_email}}</li>
+                <li>{{trans 'Date: %date' date=$date}}</li>
+            </ul>
+            {{trans 'Please review the transaction and take the necessary actions to ensure continuity for the affected subscription.'}}
+        </p>
+    </div>
+</div>
+
+{{template config_path="design/email/footer_template"}}

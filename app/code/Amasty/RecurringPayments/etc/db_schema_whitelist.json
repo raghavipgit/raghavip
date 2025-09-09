@@ -1,0 +1,160 @@
+{
+    "amasty_recurring_payments_fee_quote": {
+        "column": {
+            "entity_id": true,
+            "quote_id": true,
+            "amount": true,
+            "base_amount": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_2A0047663213EA5B8B9214A3AA05E1EB": true
+        }
+    },
+    "amasty_recurring_payments_transaction_log": {
+        "column": {
+            "entity_id": true,
+            "transaction_id": true,
+            "order_id": true,
+            "billing_amount": true,
+            "billing_date": true,
+            "status": true,
+            "billing_currency_code": true,
+            "billing_currency code": true,
+            "subscription_id": true,
+            "new_order_id": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "amasty_recurring_payments_address": {
+        "column": {
+            "entity_id": true,
+            "subscription_id": true,
+            "country_id": true,
+            "region_id": true,
+            "region_code": true,
+            "region": true,
+            "street": true,
+            "telephone": true,
+            "postcode": true,
+            "city": true,
+            "firstname": true,
+            "lastname": true,
+            "middlename": true,
+            "prefix": true,
+            "suffix": true,
+            "same_as_billing": true
+        },
+        "index": {
+            "AMASTY_RECURRING_PAYMENTS_ADDRESS_SUBSCRIPTION_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "amasty_recurring_payments_discount": {
+        "column": {
+            "entity_id": true,
+            "subscription_id": true,
+            "discount_usage": true,
+            "available_discount_usage": true
+        },
+        "index": {
+            "AMASTY_RECURRING_PAYMENTS_DISCOUNT_SUBSCRIPTION_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "amasty_recurring_payments_subscription": {
+        "column": {
+            "id": true,
+            "created_at": true,
+            "subscription_id": true,
+            "order_id": true,
+            "product_id": true,
+            "qty": true,
+            "customer_id": true,
+            "payment_method": true,
+            "address_id": true,
+            "product_options": true,
+            "store_id": true,
+            "shipping_method": true,
+            "initial_fee": true,
+            "base_discount_amount": true,
+            "base_grand_total": true,
+            "free_shipping": true,
+            "trial_days": true,
+            "delivery": true,
+            "remaining_discount_cycles": true,
+            "status": true,
+            "frequency": true,
+            "frequency_unit": true,
+            "last_payment_date": true,
+            "start_date": true,
+            "end_date": true,
+            "count_discount_cycles": true,
+            "customer_timezone": true,
+            "customer_email": true,
+            "base_grand_total_with_discount": true
+        },
+        "index": {
+            "AMASTY_RECURRING_PAYMENTS_SUBSCRIPTION_SUBSCRIPTION_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_AB9EBEBD9A3CEB042642CB5FDC95C52A": true,
+            "FK_6D2531F655ED3F4ACD62014EE7641C11": true,
+            "FK_7A7CD101A714D6EA578ED9A45B04686B": true,
+            "FK_3A28858464387488D6011728944DB265": true
+        }
+    },
+    "amasty_recurring_payments_schedule": {
+        "column": {
+            "schedule_id": true,
+            "subscription_id": true,
+            "job_code": true,
+            "status": true,
+            "message": true,
+            "created_at": true,
+            "scheduled_at": true,
+            "executed_at": true,
+            "finished_at": true
+        },
+        "index": {
+            "AMASTY_RECURRING_PAYMENTS_SCHEDULE_SUBSCRIPTION_ID": true,
+            "AMASTY_RECURRING_PAYMENTS_SCHEDULE_SCHEDULED_AT_STATUS": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "amasty_recurring_payments_subscription_plan": {
+        "column": {
+            "plan_id": true,
+            "created_at": true,
+            "name": true,
+            "status": true,
+            "frequency": true,
+            "frequency_unit": true,
+            "enable_trial": true,
+            "trial_days": true,
+            "enable_initial_fee": true,
+            "initial_fee_type": true,
+            "initial_fee_amount": true,
+            "enable_discount": true,
+            "discount_type": true,
+            "discount_amount": true,
+            "enable_discount_limit": true,
+            "number_discounted_cycles": true
+        },
+        "index": {
+            "AMASTY_RECURRING_PAYMENTS_SUBSCRIPTION_PLAN_PLAN_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
