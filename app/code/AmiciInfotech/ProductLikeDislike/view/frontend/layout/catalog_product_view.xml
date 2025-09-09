@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main" >
+            <block class="AmiciInfotech\ProductLikeDislike\Block\Product\Like"
+                   template="AmiciInfotech_ProductLikeDislike::product/like.phtml" name="amc.product.like" cacheable="false">
+            </block>
+        </referenceContainer>
+    </body>
+</page>

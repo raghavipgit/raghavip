@@ -1,0 +1,1 @@
+/var/www/html/mage/lib/web/mage/smart-keyboard-handler.js

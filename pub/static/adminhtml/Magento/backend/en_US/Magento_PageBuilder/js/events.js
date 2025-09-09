@@ -1,0 +1,1 @@
+/var/www/html/mage/vendor/magento/module-page-builder/view/base/web/js/events.js

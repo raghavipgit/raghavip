@@ -1,0 +1,1 @@
+/var/www/html/mage/vendor/magento/module-ui/view/base/web/js/lib/collapsible.js

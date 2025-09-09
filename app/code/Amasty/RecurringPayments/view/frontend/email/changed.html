@@ -1,0 +1,30 @@
+<!--@subject {{trans "Customer has changed a subscription"}} @-->
+
+<!--@vars {
+"var subscription_id":"Subscription ID",
+"var customer_name":"Customer Name",
+"var old_value|raw":"Old Value",
+"var new_value|raw":"New Value"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<div class="amrec-main-container">
+    <div class="amrec-header-container">
+        <span class="amrec-title-without-image">{{trans "Subscription Changed by Customer"}}</span>
+    </div>
+    <br>
+    <div class="amrec-text-container">
+        <p class="amrec-message">
+            {{trans 'Customer %customer_name made changes to subscription %subscription_id:' customer_name=$customer_name subscription_id=$subscription_id}}
+            <br>
+            {{var old_value|raw}}
+            <br>
+            {{trans 'to'}}
+            <br>
+            {{var new_value|raw}}
+        </p>
+    </div>
+</div>
+
+{{template config_path="design/email/footer_template"}}

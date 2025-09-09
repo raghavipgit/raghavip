@@ -1,0 +1,284 @@
+//
+//  Amasty Recurring Payments Product View
+//  ____________________________________________
+
+//
+//  Common
+//  ----------------------------------------------
+
+& when (@media-common = true) {
+    .amrec-tooltip {
+        vertical-align: middle;
+    }
+
+    .amrec-tooltip {
+        & {
+            .lib-css(background, @amrec-tooltip__background-color @amrec-tooltip__background-image no-repeat center);
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-block;
+            height: 16px;
+            margin-left: 5px;
+            width: 16px;
+        }
+
+        &:hover {
+            .lib-css(background, @amrec-tooltip__background-color-hover @amrec-tooltip__background-image no-repeat center);
+        }
+
+        &-wrapper {
+            .lib-tooltip(left);
+
+            .tooltip-content {
+                min-width: 150px;
+            }
+        }
+    }
+
+    .amrec-tooltip-content.ui-tooltip {
+        background: @color-white;
+        border-radius: 2px;
+        box-shadow: 0 2px 4px rgba(158, 158, 158, .35);
+        max-width: 160px;
+        padding: 10px;
+    }
+
+    .amrec-calendar-component {
+        &:extend(._am-calendar-component all);
+    }
+
+    .amrec-product-view {
+        & {
+            color: @color-black;
+            margin-bottom: 25px;
+        }
+
+        .amrec-panel:not(:last-of-type) {
+            margin-bottom: 20px;
+        }
+
+        .amrec-label {
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .amrec-comment {
+            font-size: 11px;
+        }
+    }
+
+    .amrec-purchase-option {
+        & {
+            margin-bottom: 20px;
+        }
+
+        .amrec-input.-radio {
+            &:extend(._amrec-radio-input all);
+        }
+
+        > .amrec-label {
+            font-size: 18px;
+            font-weight: 600;
+        }
+    }
+
+    .amrec-subscription-options {
+        & {
+            &:extend(._amrec-panel);
+
+            margin-top: 15px;
+        }
+
+        & > .amrec-block {
+            & {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            &:first-of-type {
+                margin-top: 0;
+            }
+        }
+    }
+
+    .amrec-cycle-container {
+        .amrec-title {
+            &:extend(._amrec-title);
+        }
+
+        .amrec-input.-radio {
+            &:extend(._amrec-radio-input.-plate all);
+        }
+
+        .amrec-error {
+            width: 100%;
+        }
+    }
+
+    .amrec-subscription-start {
+        & {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .amrec-title {
+            &:extend(._amrec-title);
+        }
+
+        .amrec-datepicker {
+            &:extend(._amrec-datepicker all);
+        }
+    }
+
+    .amrec-subscription-end {
+        & {
+            margin-top: 40px;
+        }
+
+        .amrec-title {
+            &:extend(._amrec-title);
+        }
+    }
+
+    .amrec-end-type {
+        & {
+            align-items: center;
+            display: flex;
+            flex-grow: 1;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        &:not(:last-child) {
+            margin-bottom: 10px;
+        }
+
+        .amrec-input.-radio {
+            &:extend(._amrec-radio-input.-plate all);
+        }
+
+        .amrec-input.-radio:checked ~ .amrec-content {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .amrec-content {
+            opacity: .5;
+            pointer-events: none;
+            position: relative;
+            width: 100%;
+        }
+
+        .amrec-error {
+            text-align: right;
+            width: 100%;
+        }
+    }
+
+    .amrec-end-type.-date > .amrec-content .amrec-datepicker {
+        &:extend(._amrec-datepicker all);
+    }
+
+    .amrec-end-type.-cycles > .amrec-content {
+        & {
+            align-items: center;
+            display: flex;
+        }
+
+        & > .amrec-input {
+            &:extend(._amrec-input);
+
+            margin-right: 12px;
+            text-align: center;
+            width: 80px;
+        }
+    }
+
+    .amrec-subscription-info {
+        & {
+            &:extend(._amrec-panel);
+
+            margin-top: 20px;
+        }
+
+        .amrec-status {
+            display: block;
+            height: 20px;
+            width: 20px;
+        }
+
+        .amrec-status.-yes {
+            .lib-css(background, @amrec-status-indicator__yes__background);
+            background-size: contain;
+        }
+
+        .amrec-status.-no {
+            .lib-css(background, @amrec-status-indicator__no__background);
+            background-size: contain;
+        }
+    }
+
+    .amrec-info-table {
+        .amrec-cell.-value {
+            font-weight: 600;
+        }
+
+        .amrec-row:nth-of-type(even) .amrec-cell {
+            background: @color-white;
+        }
+
+        .amrec-row:nth-of-type(even) .amrec-cell:first-of-type {
+            border-bottom-left-radius: 4px;
+            border-top-left-radius: 4px;
+        }
+
+        .amrec-row:nth-of-type(even) .amrec-cell:last-of-type {
+            border-bottom-right-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .-nobackground {
+        background: none !important;
+    }
+
+    .-nobold {
+        font-weight: 400 !important;
+    }
+}
+
+//
+//  Desktop
+//  ----------------------------------------------
+
+.media-width(@extremum, @break) when (@extremum = 'min') and (@break = @screen__l) {
+    .amrec-product-view {
+        .amrec-cycle-container .amrec-label:nth-of-type(odd),
+        .amrec-end-type > .amrec-label {
+            margin-right: 10px;
+        }
+
+        .amrec-cycle-container .amrec-input.-radio + .amrec-label,
+        .amrec-subscription-start > .amrec-datepicker,
+        .amrec-end-type > .amrec-input.-radio + .amrec-label,
+        .amrec-end-type > .amrec-content {
+            width: @amrec-datepicker-input-desktop__width;
+        }
+
+        .amrec-end-type > .amrec-input.-radio + .amrec-label {
+            margin-bottom: 0;
+        }
+    }
+
+    //  Override jqueryUi css classes
+    .amrec-subscription-start .amrec-datepicker + .ui-datepicker-trigger {
+        left: @amrec-subscription-start-datepicker-trigger-desktop__left;
+        top: auto;
+        transform: @amrec-subscription-start-datepicker-trigger-desktop__translateX;
+    }
+}

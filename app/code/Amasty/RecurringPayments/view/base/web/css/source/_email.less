@@ -1,0 +1,190 @@
+//
+//  Amasty Recurring Payments Email Templates
+//  ____________________________________________
+
+//
+//  Variables
+//  ----------------------------------------------
+@amrec-email-product-image__width: 135px;
+@amrec-email-product-info__margin-left: 20px;
+@amrec-main-container-color: #363636;
+@amrec-button-background-color: #f58836;
+@amrec-white-color: #fff;
+@amrec-confirm-background-color: #337ab7;
+@amrec-confirm-border-color: #2e6da4;
+@amrec-regards-color: #5f5f5f;
+@amrec-name-color: #1787e0;
+@amrec-confirm-wrapper-background-color: #286090;
+@amrec-button-wrapper-background-color: #da8443;
+@amrec-confirm-border-color: #204d74;
+
+.amrec-main-container {
+    color: @amrec-main-container-color;
+}
+
+.amrec-header-container {
+    & {
+        font-size: 0;
+    }
+
+    .amrec-title {
+        font-size: 38px;
+        font-weight: bold;
+        line-height: 40px;
+        min-width: 250px;
+    }
+
+    .amrec-title-without-image {
+        display: inline-block;
+        font-size: 38px;
+        font-weight: bold;
+        line-height: 40px;
+        min-width: 250px;
+        vertical-align: middle;
+    }
+
+    .amrec-title,
+    .amrec-image-wrapper {
+        display: inline-block;
+        vertical-align: middle;
+        width: 50%;
+    }
+
+    .amrec-image-wrapper {
+        min-width: 215px;
+        text-align: right;
+    }
+}
+
+.amrec-text-container .amrec-name {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.amrec-button-wrapper {
+    & {
+        margin-top: 60px;
+        text-align: center;
+    }
+
+    .amrec-button {
+        background: @amrec-button-background-color;
+        color: @amrec-white-color;
+        display: inline-block;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 12px 15px;
+    }
+}
+
+.amrec-confirm-wrapper {
+    & {
+        margin-top: 25px;
+        text-align: right;
+    }
+
+    .amrec-confirm {
+        background-color: @amrec-confirm-background-color;
+        border: 1px solid @amrec-confirm-border-color;
+        border-radius: 4px;
+        color: @amrec-white-color;
+        display: inline-block;
+        font-size: 14px;
+        line-height: 1.42857143;
+        padding: 6px 22px;
+    }
+}
+
+.amrec-regards-wrapper {
+    & {
+        margin-top: 70px;
+        text-align: right;
+    }
+
+    .amrec-regards {
+        color: @amrec-regards-color;
+        font-size: 16px;
+        font-style: italic;
+    }
+}
+
+.amrec-product-container {
+    & {
+        font-size: 0;
+        margin-top: 40px;
+    }
+
+    > .amrec-image {
+        & {
+            text-align: center;
+        }
+
+        > .amrec-image {
+            .lib-css(max-width, @amrec-email-product-image__width);
+        }
+    }
+
+    > .amrec-info {
+        margin-top: 20px;
+        max-width: inherit;
+    }
+}
+
+.amrec-subscription-info {
+    & {
+        font-size: 14px;
+    }
+
+    .amrec-name {
+        color: @amrec-name-color;
+    }
+
+    .amrec-cell {
+        padding: 5px;
+    }
+
+    .amrec-status {
+        display: block;
+        height: 20px;
+        width: 20px;
+    }
+}
+
+.email-non-inline() {
+    .amrec-button-wrapper .amrec-button:hover,
+    .amrec-button-wrapper .amrec-button:active {
+        background: @amrec-button-wrapper-background-color !important;
+        color: @amrec-white-color !important;
+        text-decoration: none !important;
+    }
+
+    .amrec-subscription-info .amrec-row .amrec-cell:first-of-type {
+        font-weight: 600;
+    }
+
+    .amrec-confirm-wrapper .amrec-confirm:hover,
+    .amrec-confirm-wrapper .amrec-confirm:visited {
+        color: @amrec-white-color !important;
+    }
+
+    .amrec-confirm-wrapper .amrec-confirm:hover {
+        background-color: @amrec-confirm-background-color !important;
+        border-color: @amrec-confirm-border-color !important;
+        text-decoration: none !important;
+    }
+
+    @media all and (min-width: 480px) {
+        .amrec-product-container {
+            > .amrec-image,
+            > .amrec-info {
+                display: inline-block;
+                vertical-align: top;
+            }
+
+            > .amrec-info {
+                margin: 0 0 0 @amrec-email-product-info__margin-left !important;
+                max-width: ~'calc(100% - (@{amrec-email-product-image__width} + @{amrec-email-product-info__margin-left}))' !important;
+            }
+        }
+    }
+}

@@ -1,0 +1,283 @@
+//
+//  Amasty Recurring Payments Customer Subscription Profile
+//  ____________________________________________
+
+//
+//  Variables
+//  ----------------------------------------------
+@amrec-profile-status-active__background: #dbfac7;
+@amrec-profile-status-active__color: #407622;
+@amrec-profile-status-cancel__background: #ffe5e4;
+@amrec-profile-status-cancel__color: #c92623;
+@amrec-profile-status-pause__background: #fff6e1;
+@amrec-profile-status-pause__color: #9c600e;
+@amrec-profile-edit__color: #1772b8;
+@amrec-profile-popup__box-shadow: rgba(157, 157, 157, .25);
+@amrec-profile-popup__background_hover: #f1f1f1;
+@amrec-profile-popup__after: #c4c4c4;
+@amrec-profile-popup__hover_after: #363636;
+@amrec-profile-popup-confirm: #1787e0;
+
+//
+//  Common
+//  ----------------------------------------------
+
+& when (@media-common = true) {
+    .amrec-profile {
+        margin-bottom: 4rem;
+
+        .amrec-profile-title {
+            display: flex;
+        }
+
+        .amrec-back {
+            height: 3.2rem;
+            margin-right: 1rem;
+            margin-top: .6rem;
+        }
+        .amrec-profile-info .row {
+            background-color: @color-white-smoke;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .amrec-profile-info .row .row-data {
+            display: flex;
+            flex: 1;
+            font-size: 1.4rem;
+            padding: 1rem .5rem;
+        }
+
+        .amrec-profile-info .row:nth-child(2n) {
+            background-color: @color-white;
+        }
+
+        .amrec-profile-info .row-title {
+            font-weight: bold;
+            max-width: 24rem;
+            width: 100%;
+        }
+
+        .-profile-subcribtion .row-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .-profile-status .row-content .-active {
+            background-color: @amrec-profile-status-active__background;
+            border-radius: 7rem;
+            color: @amrec-profile-status-active__color;
+            padding: .4rem 1rem;
+        }
+
+        .-profile-status .row-content .-canceled {
+            background-color: @amrec-profile-status-cancel__background;
+            border-radius: 7rem;
+            color: @amrec-profile-status-cancel__color;
+            padding: .4rem 1rem;
+        }
+
+        .-profile-status .row-content .-paused {
+            background-color: @amrec-profile-status-pause__background;
+            border-radius: 7rem;
+            color: @amrec-profile-status-pause__color;
+            padding: .4rem 1rem;
+        }
+
+        .row-action .-edit {
+            color: @amrec-profile-edit__color;
+            display: block;
+            margin: 1rem;
+        }
+
+        .-profile-shipping .-edit {
+            background-color: inherit;
+            border: none;
+            font-weight: 400;
+            padding: 0;
+        }
+
+        .amrec-profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 2rem;
+        }
+
+        .amrec-profile-actions .action {
+            align-items: center;
+            border: none;
+            border-radius: 0;
+            display: flex;
+            margin-left: 1.5rem;
+            padding: .8rem 1rem;
+        }
+
+        .amrec-profile-actions .action:hover {
+            text-decoration: none;
+        }
+
+        .amrec-profile-actions .-pause {
+            background-color: @amrec-profile-status-pause__background;
+            color: @amrec-profile-status-pause__color;
+        }
+
+        .amrec-profile-actions .-resume {
+            background-color: @amrec-profile-status-active__background;
+            color: @amrec-profile-status-active__color;
+        }
+
+        .amrec-profile-actions .-cancel {
+            background-color: @amrec-profile-status-cancel__background;
+            color: @amrec-profile-status-cancel__color;
+        }
+
+        .amrec-profile-actions .action-text {
+            font-weight: bold;
+            margin-left: .5rem;
+        }
+    }
+
+    .amrec-popup .amrec-button:focus {
+        box-shadow: 0 0 .3rem .1rem @color-blue3;
+    }
+
+    .amrec-popup-confirmation {
+        & {
+            align-items: center;
+            display: flex;
+            height: 100vh;
+            justify-content: center;
+            left: 0;
+            position: fixed;
+            top: 0;
+            width: 100vw;
+            z-index: 290;
+        }
+
+        .amrec-overlay {
+            background: @color-white-dark-smoke;
+            height: 100vh;
+            opacity: .4;
+            position: absolute;
+            width: 100vw;
+            z-index: 290;
+        }
+
+        .amrec-popup {
+            z-index: 295;
+        }
+    }
+
+    .amrec-subscription-popup {
+        & {
+            background: @color-white;
+            border-radius: .3rem;
+            box-shadow: 0 .2rem .6rem @amrec-profile-popup__box-shadow;
+            box-sizing: border-box;
+            max-width: 90vw;
+            padding: 3.5rem;
+            position: relative;
+            width: 54rem;
+        }
+
+        .amrec-close {
+            & {
+                align-items: center;
+                cursor: pointer;
+                display: flex;
+                height: 3rem;
+                justify-content: center;
+                position: absolute;
+                right: .5rem;
+                top: .5rem;
+                width: 3rem;
+            }
+
+            &:hover {
+                background: @amrec-profile-popup__background_hover;
+            }
+
+            &:before,
+            &:after {
+                background: @amrec-profile-popup__after;
+                content: '';
+                height: .2rem;
+                position: absolute;
+                width: 1.1rem;
+            }
+
+            &:before {
+                transform: rotate(45deg);
+            }
+
+            &:after {
+                transform: rotate(135deg);
+            }
+
+            &:hover:before,
+            &:hover:after {
+                background: @amrec-profile-popup__hover_after;
+            }
+        }
+
+        .amrec-header {
+            font-size: 1.6rem;
+            margin: .5rem 0 0;
+        }
+
+        .amrec-text {
+            margin-top: 1.5rem;
+        }
+
+        .amrec-wrapper {
+            margin-top: 3rem;
+            text-align: right;
+        }
+
+        .amrec-button {
+            background: none;
+            border: none;
+            box-shadow: none;
+            outline: none;
+            padding: 1.5rem;
+        }
+
+        .amrec-button.-confirm {
+            & {
+                background: @amrec-profile-popup-confirm;
+                color: @color-white;
+            }
+
+            &:hover {
+                background: lighten(@amrec-profile-popup-confirm, 10%);
+            }
+        }
+    }
+}
+
+//
+//  Mobile
+//  ----------------------------------------------
+
+.media-width(@extremum, @break) when (@extremum = 'max') and (@break = @screen__s) {
+    .amrec-profile {
+        .amrec-profile-info .row-title {
+            margin-bottom: 1rem;
+        }
+
+        .amrec-profile-actions {
+            gap: 2rem;
+            justify-content: space-between;
+        }
+
+        .amrec-profile-info .row .row-data {
+            flex-direction: column;
+        }
+
+        .amrec-profile-actions .action {
+            flex: 1;
+            justify-content: center;
+            margin-left: 0;
+        }
+    }
+}

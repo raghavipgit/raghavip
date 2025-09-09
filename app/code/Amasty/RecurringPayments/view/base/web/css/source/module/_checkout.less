@@ -1,0 +1,48 @@
+//
+//  Amasty Recurring Payments Checkout
+//  ____________________________________________
+
+//
+//  Common
+//  ----------------------------------------------
+
+& when (@media-common = true) {
+    .amrec-subscriptional-label {
+        & {
+            background: @color-white;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding: 6px;
+            text-align: center;
+        }
+
+        &:before {
+            background: @amrec-pin-icon__background;
+            content: '';
+            display: inline-block;
+            height: 13px;
+            margin-right: 5px;
+            width: 13px;
+        }
+
+        .am-checkout.-modern & {
+            background: @amrec_amcheckout_modern__color;
+        }
+    }
+
+    .amrec-subscription-paypal-information {
+        background-color: @amrec_subscription_info_paypal__color;
+        border-radius: .3rem;
+        margin: 1rem 0;
+        padding: 1rem 2rem;
+
+        .title {
+            font-weight: bold;
+        }
+
+        .note-word {
+            text-transform: uppercase;
+        }
+    }
+}

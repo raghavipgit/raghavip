@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @author Amasty Team
+ * @copyright Copyright (c) Amasty (https://www.amasty.com)
+ * @package Subscriptions & Recurring Payments for Magento 2 (System)
+ */-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Communication/etc/communication.xsd">
+    <topic name="amasty_recurring_email.send" request="Amasty\RecurringPayments\Model\Queue\Email\Dto\EmailConfig">
+        <handler name="amRecurringEmailSender" type="Amasty\RecurringPayments\Model\Queue\Email\Consumer" method="process"/>
+    </topic>
+</config>
